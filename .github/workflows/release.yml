@@ -24,7 +24,7 @@ jobs:
           echo "Version: $VERSION"
 
       - name: Wait for Backend Docker image
-        uses: lewagon/wait-on-check-action@v1.4.1
+        uses: lewagon/wait-on-check-action@v1.5.0
         with:
           ref: ${{ github.ref }}
           check-name: 'Build Backend Image'
@@ -33,7 +33,7 @@ jobs:
           allowed-conclusions: success,failure
 
       - name: Wait for Frontend Docker image
-        uses: lewagon/wait-on-check-action@v1.4.1
+        uses: lewagon/wait-on-check-action@v1.5.0
         with:
           ref: ${{ github.ref }}
           check-name: 'Build Frontend Image'
@@ -42,7 +42,7 @@ jobs:
           allowed-conclusions: success,failure
 
       - name: Wait for Helm chart
-        uses: lewagon/wait-on-check-action@v1.4.1
+        uses: lewagon/wait-on-check-action@v1.5.0
         with:
           ref: ${{ github.ref }}
           check-name: 'Package and Publish Helm Chart'
